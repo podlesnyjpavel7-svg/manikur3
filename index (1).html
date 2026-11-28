@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Студия маникюра — онлайн-запись</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fff4f1;--bg2:#f7dfe6;--card:rgba(255,255,255,.82);--ink:#2d2024;--mut:#86707a;--acc:#c0476f;--acc2:#e58aa6;--accI:#fff;--line:#efd7dc;--ok:#2e7d5b;--bad:#b3362f;--sh:0 10px 30px rgba(192,71,111,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1a1216;--bg2:#2a1721;--card:rgba(44,31,37,.82);--ink:#f6eaee;--mut:#b9a2ab;--acc:#e8799f;--acc2:#a8456a;--accI:#2b1620;--line:#43313a;--ok:#6fcf9f;--bad:#ff8a80;--sh:0 10px 30px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1a1216;--bg2:#2a1721;--card:rgba(44,31,37,.82);--ink:#f6eaee;--mut:#b9a2ab;--acc:#e8799f;--acc2:#a8456a;--accI:#2b1620;--line:#43313a;--ok:#6fcf9f;--bad:#ff8a80;--sh:0 10px 30px rgba(0,0,0,.35)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;
+background:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--acc2) 40%,transparent),transparent 60%),radial-gradient(700px 500px at -10% 30%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 60%),linear-gradient(160deg,var(--bg),var(--bg2));background-attachment:fixed}
+main{max-width:720px;margin:0 auto;padding:12px 16px 56px}
+.hero{text-align:center;padding:36px 12px 26px}
+.badge{display:inline-block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 14px}
+h1{font:600 clamp(32px,8vw,48px)/1.1 Georgia,"Times New Roman",serif;margin:16px 0 8px}
+h1 em{color:var(--acc);font-style:italic}
+.sub{color:var(--mut);margin:0 auto;max-width:440px}
+.perks{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--mut)}
+.perks span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px}
+section{background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:var(--sh)}
+h2{display:flex;align-items:center;gap:10px;font:600 19px Georgia,serif;margin:0 0 14px}
+h2 i{font:600 13px system-ui,sans-serif;font-style:normal;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--accI);display:grid;place-items:center}
+h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:14px 0 8px}
+h3:first-of-type{margin-top:0}
+.grid{display:grid;gap:8px}
+.opt{display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;cursor:pointer;transition:.15s}
+.opt:hover{border-color:var(--acc2);transform:translateY(-1px)}
+.opt small{color:var(--mut);display:block;font-size:13px}
+.opt.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card));box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
+.opt b{white-space:nowrap;color:var(--acc)}
+.row{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+.chip{flex:0 0 auto;min-width:62px;text-align:center;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:8px 10px;font-weight:600;font-size:18px;font-family:inherit;cursor:pointer;transition:.15s}
+.chip small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+.chip:hover:not(:disabled){border-color:var(--acc2)}
+.chip.on{border-color:transparent;background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--accI)}
+.chip.on small{color:var(--accI)}
+.chip:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
+.times .chip{font-size:16px;min-width:0}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+input{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+input:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.sum{margin-top:16px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--acc) 10%,transparent);border:1px dashed var(--acc2);font-size:15px}
+.go{width:100%;margin-top:14px;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--accI);font:600 17px system-ui,sans-serif;cursor:pointer;box-shadow:var(--sh);transition:.15s}
+.go:hover:not(:disabled){transform:translateY(-1px)}
+.go:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.msg{margin-top:12px;padding:11px 13px;border-radius:12px;font-size:15px}
+.msg.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.msg.bad{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.bk{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.bk:first-of-type{border-top:0}
+.bk small{color:var(--mut);display:block}
+.x{background:none;border:1.5px solid var(--line);color:var(--bad);border-radius:10px;padding:6px 12px;font:inherit;cursor:pointer}
+.empty{color:var(--mut);margin:8px 0 0}
+.lnk{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.lnk a,.lnk button{flex:1 1 130px;text-align:center;text-decoration:none;padding:11px 12px;border-radius:12px;border:1.5px solid var(--acc);color:var(--acc);background:var(--card);font:600 15px system-ui,sans-serif;cursor:pointer}
+button,.chip,.opt{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.opt,.chip,.x,.go{min-height:48px}
+#nojs{margin:0 0 16px;padding:14px;border-radius:14px;background:#fff3cd;color:#5c4400;font-size:15px;border:1px solid #e6c65c}
+@media (max-width:480px){main{padding:8px 12px 40px}section{padding:14px;border-radius:18px}.opt{padding:12px}.hero{padding:26px 6px 18px}}
+</style>
+</head>
+<body>
+<main>
+<div id="nojs"><b>Страница не работает?</b> Откройте её в браузере (Chrome или Safari), а не во встроенном просмотре файлов, мессенджера или почты — там скрипты отключены, и кнопки не нажимаются.</div>
+<header class="hero">
+<span class="badge">Студия маникюра</span>
+<h1>Красивые руки — <em>без ожидания</em></h1>
+<p class="sub">Выберите услугу и удобное время. Запись придёт мастеру сразу.</p>
+<div class="perks"><span>Пн–Сб 10:00–20:00</span><span>Стерильные инструменты</span><span>Запись за минуту</span></div>
+</header>
+
+<section><h2><i>1</i>Услуга</h2><div id="svc"></div></section>
+<section><h2><i>2</i>День</h2><div class="row" id="days"></div></section>
+<section><h2><i>3</i>Время</h2><div class="times" id="times"></div><p class="empty" id="tHint">Сначала выберите услугу и день.</p></section>
+<section><h2><i>4</i>Ваши данные</h2>
+<label for="nm">Имя</label><input id="nm" autocomplete="name" maxlength="60">
+<label for="ph">Телефон</label><input id="ph" type="tel" autocomplete="tel" maxlength="25" placeholder="+380…">
+<div class="sum" id="sum" hidden></div>
+<button class="go" id="send">Записаться</button>
+<div id="res"></div><div id="after"></div></section>
+
+<section id="mine" hidden><h2>Мои записи</h2><div id="mineList"></div></section>
+</main>
+
+<script>
+// Настройки мастера: контакты, услуги, цены, часы и график меняются здесь.
+const CONFIG = {
+  notifyEmail: "pupsikov07@gmail.com",   // сюда впишите почту мастера: на неё придёт письмо о каждой новой записи
+  contacts: {
+    whatsapp: "",   // номер в международном формате без «+», например "380501234567"
+    telegram: "",   // имя пользователя без «@», например "my_nails"
+    phone:    ""    // для SMS и звонка, например "+380501234567"
+  },
+  services: [
+    {cat:"Маникюр", id:"cl",   name:"Классический маникюр",        min:60,  price:"500 ₴"},
+    {cat:"Маникюр", id:"hw",   name:"Аппаратный маникюр",          min:60,  price:"550 ₴"},
+    {cat:"Маникюр", id:"gel",  name:"Маникюр + покрытие гель-лак", min:120, price:"800 ₴"},
+    {cat:"Маникюр", id:"des",  name:"Маникюр + гель-лак + дизайн", min:120, price:"1000 ₴"},
+    {cat:"Маникюр", id:"fr",   name:"Френч / ombré",               min:120, price:"950 ₴"},
+    {cat:"Наращивание", id:"ext", name:"Наращивание ногтей",       min:180, price:"1400 ₴"},
+    {cat:"Наращивание", id:"cor", name:"Коррекция наращивания",    min:150, price:"1100 ₴"},
+    {cat:"Педикюр", id:"pd",   name:"Классический педикюр",        min:90,  price:"700 ₴"},
+    {cat:"Педикюр", id:"pdg",  name:"Педикюр + гель-лак",          min:120, price:"950 ₴"},
+    {cat:"Комплексы", id:"mp", name:"Маникюр + педикюр",           min:180, price:"1300 ₴"},
+    {cat:"Дополнительно", id:"rm", name:"Снятие покрытия",         min:30,  price:"150 ₴"},
+    {cat:"Дополнительно", id:"pf", name:"Парафинотерапия рук",     min:30,  price:"200 ₴"}
+  ],
+  open: 10, close: 20,
+  daysAhead: 21,
+  closedWeekdays: [0]
+};
+document.getElementById("nojs").hidden=true;
+const LS_KEY="nail_bookings_v1";
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,"0");
+const dkey = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const WD = ["Вс","Пн","Вт","Ср","Чт","Пт","Сб"];
+const MO = ["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
+const human = k => { const [y,m,d]=k.split("-").map(Number); return WD[new Date(y,m-1,d).getDay()]+", "+d+" "+MO[m-1]; };
+const hh = h => pad(h)+":00";
+const sid = (d,h) => d+"_"+pad(h)+"00";
+const svcOf = id => CONFIG.services.find(s=>s.id===id);
+const hoursOf = s => Math.ceil(s.min/60);
+let sel={svc:null,day:null,hour:null};
+let bookings=[];
+try{ const raw=JSON.parse(localStorage.getItem(LS_KEY)||"[]"); if(Array.isArray(raw)) bookings=raw; }catch(e){}
+const save=()=>{ try{localStorage.setItem(LS_KEY,JSON.stringify(bookings));}catch(e){} };
+const takenSet=()=>new Set(bookings.flatMap(b=>b.slots||[]));
+
+function setMsg(text,cls){ const r=$("res"); r.textContent=""; $("after").textContent=""; if(!text)return; const d=document.createElement("div"); d.className="msg "+cls; d.textContent=text; r.appendChild(d); }
+function renderServices(){
+  const box=$("svc"); box.textContent="";
+  [...new Set(CONFIG.services.map(s=>s.cat))].forEach(cat=>{
+    const h=document.createElement("h3"); h.textContent=cat; box.appendChild(h);
+    const g=document.createElement("div"); g.className="grid"; box.appendChild(g);
+    CONFIG.services.filter(s=>s.cat===cat).forEach(s=>{
+      const b=document.createElement("button"); b.className="opt"+(sel.svc===s.id?" on":"");
+      const l=document.createElement("span"); l.textContent=s.name;
+      const sm=document.createElement("small"); sm.textContent="около "+(s.min>=60?(s.min/60).toString().replace(".5",",5")+" ч":s.min+" мин"); l.appendChild(sm);
+      const p=document.createElement("b"); p.textContent=s.price; b.append(l,p);
+      b.onclick=()=>{sel.svc=s.id;sel.hour=null;renderServices();renderTimes();validate();}; g.appendChild(b);
+    });
+  });
+}
+function renderDays(){
+  const box=$("days"); box.textContent=""; const now=new Date();
+  for(let i=0;i<CONFIG.daysAhead;i++){
+    const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);
+    if(CONFIG.closedWeekdays.includes(d.getDay()))continue;
+    const k=dkey(d); const b=document.createElement("button"); b.className="chip"+(sel.day===k?" on":""); b.textContent=d.getDate();
+    const s=document.createElement("small"); s.textContent=WD[d.getDay()]+" · "+MO[d.getMonth()]; b.appendChild(s);
+    b.onclick=()=>{sel.day=k;sel.hour=null;renderDays();renderTimes();validate();}; box.appendChild(b);
+  }
+}
+function freeFrom(t,day,h,n){ for(let i=0;i<n;i++) if(t.has(sid(day,h+i))) return false; return h+n<=CONFIG.close; }
+function renderTimes(){
+  const box=$("times"); box.textContent=""; const hint=$("tHint");
+  if(!sel.day||!sel.svc){hint.hidden=false;hint.textContent=!sel.svc?"Сначала выберите услугу.":"Сначала выберите день.";return;}
+  hint.hidden=true; const t=takenSet(), n=hoursOf(svcOf(sel.svc)), now=new Date(); const [y,mo,d]=sel.day.split("-").map(Number); let any=false;
+  for(let h=CONFIG.open;h+n<=CONFIG.close;h++){
+    const ok=new Date(y,mo-1,d,h)>now && freeFrom(t,sel.day,h,n); if(ok)any=true;
+    const b=document.createElement("button"); b.className="chip"+(sel.hour===h?" on":""); b.textContent=hh(h); b.disabled=!ok;
+    b.onclick=()=>{sel.hour=h;renderTimes();validate();}; box.appendChild(b);
+  }
+  if(!any){hint.hidden=false;hint.textContent="На этот день свободного времени нет. Выберите другой день.";}
+}
+function validate(){
+  const s=svcOf(sel.svc), sum=$("sum");
+  if(s&&sel.day&&sel.hour!=null){sum.hidden=false;sum.textContent=s.name+" · "+human(sel.day)+", "+hh(sel.hour)+"–"+hh(sel.hour+hoursOf(s))+" · "+s.price;}else sum.hidden=true;
+}
+["nm","ph"].forEach(i=>["input","change","keyup"].forEach(ev=>$(i).addEventListener(ev,validate)));
+
+function renderMine(){
+  const list=bookings.filter(b=>b.day>=dkey(new Date())).sort((a,b)=>(a.day+a.time).localeCompare(b.day+b.time));
+  $("mine").hidden=!list.length; const box=$("mineList"); box.textContent="";
+  list.forEach(b=>{
+    const row=document.createElement("div"); row.className="bk";
+    const l=document.createElement("div"); l.textContent=human(b.day)+", "+b.time+" — "+(svcOf(b.svc)?.name||"услуга");
+    const s=document.createElement("small"); s.textContent=svcOf(b.svc)?.price||""; l.appendChild(s);
+    const x=document.createElement("button"); x.className="x"; x.textContent="Отменить";
+    x.onclick=()=>{ if(!confirm("Отменить запись на "+human(b.day)+", "+b.time+"? Сообщите об этом и мастеру."))return; bookings=bookings.filter(i=>i.id!==b.id); save(); renderMine(); renderTimes(); };
+    row.append(l,x); box.appendChild(row);
+  });
+}
+function messageFor(b){
+  const s=svcOf(b.svc);
+  return "Здравствуйте! Хочу записаться на маникюр.\nУслуга: "+s.name+" ("+s.price+")\nДата и время: "+human(b.day)+", "+b.time+"\nИмя: "+b.name+"\nТелефон: "+b.phone;
+}
+function showSend(b){
+  const msg=messageFor(b), c=CONFIG.contacts, box=document.createElement("div"); box.className="lnk";
+  const add=(txt,href)=>{const a=document.createElement("a");a.textContent=txt;a.href=href;a.target="_blank";a.rel="noopener";box.appendChild(a);};
+  if(c.whatsapp) add("Отправить в WhatsApp","https://wa.me/"+encodeURIComponent(c.whatsapp.replace(/\D/g,""))+"?text="+encodeURIComponent(msg));
+  if(c.telegram) add("Отправить в Telegram","https://t.me/"+encodeURIComponent(c.telegram.replace(/^@/,""))+"?text="+encodeURIComponent(msg));
+  if(c.phone) add("Отправить по SMS","sms:"+c.phone+"?body="+encodeURIComponent(msg));
+  const cp=document.createElement("button"); cp.textContent="Скопировать текст";
+  cp.onclick=async()=>{try{await navigator.clipboard.writeText(msg);cp.textContent="Скопировано";}catch(e){prompt("Скопируйте текст записи:",msg);}};
+  box.appendChild(cp); $("after").appendChild(box);
+  const n=document.createElement("p"); n.className="empty"; n.textContent="Запись окончательно подтверждается после того, как мастер получит ваше сообщение.";
+  $("after").appendChild(n);
+}
+let lastWhy="";
+async function notify(b){
+  const e=(CONFIG.notifyEmail||"").trim(); lastWhy=""; if(!e) return "off";
+  let r;
+  try{
+    r=await fetch("https://formsubmit.co/ajax/"+encodeURIComponent(e),{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({_subject:"Новая запись на маникюр: "+human(b.day)+", "+b.time,_template:"table",_captcha:"false",
+        "Имя":b.name,"Телефон":b.phone,"Услуга":svcOf(b.svc).name+" ("+svcOf(b.svc).price+")","Дата":human(b.day),"Время":b.time})});
+  }catch(err){ lastWhy="нет связи с сервисом отправки (страница открыта не с хостинга, нет интернета или соединение заблокировано)"; return "fail"; }
+  const j=await r.json().catch(()=>({}));
+  if(r.ok&&String(j.success)==="true") return "sent";
+  lastWhy="ответ сервиса: "+r.status+(j.message?" — "+String(j.message).slice(0,160):"");
+  return "fail";
+}
+$("send").onclick=async()=>{
+  const miss=[];
+  if(!sel.svc)miss.push("услугу"); if(!sel.day)miss.push("день"); if(sel.hour==null)miss.push("время");
+  if($("nm").value.trim().length<2)miss.push("имя"); if($("ph").value.replace(/\D/g,"").length<9)miss.push("телефон (не меньше 9 цифр)");
+  if(miss.length){setMsg("Укажите: "+miss.join(", ")+".","bad");return;}
+  const s=svcOf(sel.svc), n=hoursOf(s), keys=[]; for(let i=0;i<n;i++) keys.push(sid(sel.day,sel.hour+i));
+  if(!freeFrom(takenSet(),sel.day,sel.hour,n)){setMsg("Это время уже занято. Выберите другое.","bad");renderTimes();return;}
+  const rec={id:Date.now()+"",slots:keys,svc:sel.svc,day:sel.day,time:hh(sel.hour),name:$("nm").value.trim(),phone:$("ph").value.trim()};
+  const btn=$("send"); btn.disabled=true; btn.textContent="Отправляем…";
+  bookings.push(rec); save();
+  const r=await notify(rec);
+  btn.disabled=false; btn.textContent="Записаться";
+  if(r==="sent") setMsg("Вы записаны: "+human(rec.day)+", "+rec.time+". Мастер получил уведомление на почту. Ждём вас!","ok");
+  else if(r==="fail"){ setMsg("Запись сохранена, но письмо мастеру не отправилось ("+lastWhy+"). Отправьте её мастеру кнопками ниже.","bad"); showSend(rec); }
+  else { setMsg("Запись создана: "+human(rec.day)+", "+rec.time+". Отправьте её мастеру кнопкой ниже.","ok"); showSend(rec); }
+  sel.hour=null; renderTimes(); renderMine(); validate();
+};
+renderServices(); renderDays(); renderTimes(); renderMine();
+</script>
+</body>
+</html>
